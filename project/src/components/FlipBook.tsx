@@ -40,7 +40,7 @@ const FlipBook: React.FC<FlipBookProps> = ({ images }) => {
           minHeight={300}
           maxHeight={1000}
           maxShadowOpacity={0.5}
-          showCover={true}
+          showCover={false}
           mobileScrollSupport={true}
           className=""
           style={{ width: '100%', height: '100%' }}
@@ -67,7 +67,7 @@ const FlipBook: React.FC<FlipBookProps> = ({ images }) => {
                 <img
                   src={image}
                   alt={`Menu page ${index + 1}`}
-                  className={`w-full h-full object-cover transition-opacity duration-300 ${
+                  className={`w-full h-full object-contain transition-opacity duration-300 ${
                     loadedImages.has(index) ? 'opacity-100' : 'opacity-0'
                   }`}
                   onLoad={() => handleImageLoad(index)}
@@ -81,15 +81,15 @@ const FlipBook: React.FC<FlipBookProps> = ({ images }) => {
         {/* Overlay Navigation Controls */}
         <button
           onClick={prevButtonClick}
-          className="absolute left-4 top-1/2 transform -translate-y-1/2 p-4 bg-black bg-opacity-50 text-white rounded-full hover:bg-opacity-70 transition-opacity duration-200"
+          className="absolute left-0 top-1/2 transform -translate-y-1/2 p-2 bg-black bg-opacity-50 text-white rounded-full hover:bg-opacity-70 transition-opacity duration-200"
         >
-          <ChevronLeft className="w-8 h-8" />
+          <ChevronLeft className="w-6 h-6" />
         </button>
         <button
           onClick={nextButtonClick}
-          className="absolute right-4 top-1/2 transform -translate-y-1/2 p-4 bg-black bg-opacity-50 text-white rounded-full hover:bg-opacity-70 transition-opacity duration-200"
+          className="absolute right-0 top-1/2 transform -translate-y-1/2 p-2 bg-black bg-opacity-50 text-white rounded-full hover:bg-opacity-70 transition-opacity duration-200"
         >
-          <ChevronRight className="w-8 h-8" />
+          <ChevronRight className="w-6 h-6" />
         </button>
       </div>
     </div>
